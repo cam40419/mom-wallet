@@ -232,3 +232,36 @@ form[method="dialog"] {
   max-width: 320px;
   margin: 10px auto;
 }
+
+#login {
+  max-width: 420px;
+  max-height: none;
+  margin: 0 auto;
+  padding: clamp(60px, 18svh, 170px) 26px 32px;
+  text-align: center;
+}
+#login h1 {
+  margin-bottom: 32px;
+}
+#login label {
+  margin: 18px 0;
+}
+#login input {
+  padding: 14px;
+}
+#login .primary {
+  margin-top: 8px;
+  min-height: 50px;
+}
+#loginError {
+  color: #943325;
+}
+#walletLogout {
+  display: block;
+  margin: 8px auto;
+  font-size: 14px;
+  color: #605e59;
+}
+[hidden] {
+  display: none !important;
+}

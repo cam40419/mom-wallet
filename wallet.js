@@ -26,12 +26,7 @@ function prettyDate(d) {
 async function record(c, date, msg) {
   $("confirm").disabled = true;
   try {
-    if (window.family) await window.family.setGift(c.id, date);
-    else {
-      if (date) used[c.id] = date;
-      else delete used[c.id];
-      save();
-    }
+    await window.family.setGift(c.id, date);
     refresh();
     dlg.close();
     toast(msg);
@@ -41,11 +36,6 @@ async function record(c, date, msg) {
   } finally {
     $("confirm").disabled = false;
   }
-}
-function save() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(used));
-  } catch {}
 }
 function draw() {
   const art = (c) =>
@@ -200,6 +190,6 @@ if (typeof dlg.showModal === "function") {
   draw();
   viewer.hidden = false;
   $("browse").onclick = () => galleryDialog.showModal();
-  $("fallback").hidden = true;
+
   $("share").hidden = false;
 }

@@ -66,8 +66,10 @@ async function commit(m, version) {
       });
   });
 }
+const $ = (id) => document.getElementById(id);
 $("loginForm").onsubmit = async (e) => {
   e.preventDefault();
+  $("submitLogin").disabled = true;
   $("loginError").textContent = "Signing in…";
   try {
     await signInWithEmailAndPassword(
@@ -77,25 +79,69 @@ $("loginForm").onsubmit = async (e) => {
     );
     $("password").value = "";
   } catch {
+    $("submitLogin").disabled = false;
     $("loginError").textContent =
       "Couldn’t sign in. Check your email, password and connection.";
   }
 };
-$("logout").onclick = () => signOut(auth);
+
+const panel = $("private");
+function lock() {
+  panel.hidden = true;
+  document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+  $("login").hidden = false;
+  window.family = null;
+}
+async function logout() {
+  lock();
+  ++generation;
+  stop();
+  try {
+    await signOut(auth);
+    location.reload();
+  } catch {
+    $("loginError").textContent = "Sign out failed. Please retry.";
+    $("switchUser").hidden = false;
+  }
+}
+$("switchUser").onclick = logout;
+function loadScript(name) {
+  return new Promise((resolve, reject) => {
+    const el = document.createElement("script");
+    el.src = "./" + name + ".js?v=8";
+    el.onload = resolve;
+    el.onerror = reject;
+    document.head.append(el);
+  });
+}
+window.addEventListener("pagehide", () => {
+  panel.hidden = true;
+  document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+});
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) location.reload();
+});
 onAuthStateChanged(auth, async (user) => {
   const token = ++generation;
   stop();
-  const signedIn = !!window.family;
-  window.family = null;
+  lock();
+  if (panel.childElementCount) {
+    location.reload();
+    return;
+  }
+  $("submitLogin").disabled = !!user;
   if (!user) {
-    if (signedIn) location.reload();
     $("loginError").textContent = "";
     return;
   }
+  $("loginError").textContent = "Checking access?";
   function failed() {
     if (token !== generation) return;
+    ++generation;
+    stop();
+    lock();
     $("loginError").textContent =
-      "Cannot access the family wallet. Check your connection, Firestore database and access rules.";
+      "This account cannot open this wallet. Check your connection or switch accounts.";
     $("switchUser").hidden = false;
   }
   try {
@@ -104,6 +150,12 @@ onAuthStateChanged(auth, async (user) => {
     await getDocFromServer(doc(gifts, "taco"));
     if (token !== generation) return;
 
+    panel.append($("views").content.cloneNode(true));
+    $("logout").onclick = $("walletLogout").onclick = logout;
+    for (const script of ["coupons", "art", "wallet"]) {
+      await loadScript(script);
+      if (token !== generation) return;
+    }
     const local = Object.entries(used).filter(
       ([id, date]) => date && COUPONS.some((c) => c.id === id),
     );
@@ -126,7 +178,14 @@ onAuthStateChanged(auth, async (user) => {
       }
     }
     if (token !== generation) return;
-    stop = onSnapshot(
+    const unwatch = onSnapshot(
+      member.ref,
+      (snapshot) => {
+        if (!snapshot.exists()) failed();
+      },
+      failed,
+    );
+    const unsubscribe = onSnapshot(
       gifts,
       (snap) => {
         if (token !== generation) return;
@@ -142,18 +201,24 @@ onAuthStateChanged(auth, async (user) => {
           setGift: (key, date) => setDoc(doc(gifts, key), { date }),
         };
         refresh();
-        if ($("login").open || (firstSync && !$("album").hidden)) {
-          $("login").close();
-          $("scrapbook").click();
+        if (firstSync) {
+          loadScript("book")
+            .then(() => {
+              if (token !== generation) return;
+              $("login").hidden = true;
+              panel.hidden = false;
+              if (!$("album").hidden) $("album").querySelector("h1").focus();
+            })
+            .catch(failed);
         }
       },
       failed,
     );
+    stop = () => {
+      unwatch();
+      unsubscribe();
+    };
   } catch {
     failed();
   }
 });
-$("switchUser").onclick = async () => {
-  await signOut(auth);
-  location.reload();
-};

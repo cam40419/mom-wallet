@@ -42,7 +42,6 @@
   $("backPage").onclick = () => (pages.scrollLeft -= pages.clientWidth);
   $("forwardPage").onclick = () => (pages.scrollLeft += pages.clientWidth);
   function render(id) {
-    $("albumLogin").hidden = true;
     $("account").hidden = false;
     pages.replaceChildren();
     $("paging").hidden = entries.length < 2;
@@ -87,7 +86,6 @@
   }
   async function openAlbum(id) {
     $("albumError").textContent = "";
-    $("albumLogin").hidden = !!window.family;
     $("account").hidden = !window.family;
     pages.replaceChildren();
     $("intro").hidden = false;
@@ -140,7 +138,6 @@
     $("caption").value = m?.caption || "";
     editor.showModal();
   }
-  $("albumLogin").onclick = () => $("login").showModal();
 
   const walletTitle = document.title;
   let savedCard = 0;
@@ -182,8 +179,7 @@
   window.addEventListener("popstate", route);
   route();
   $("newMemory").onclick = () => compose();
-  $("memoryAction").onclick = () =>
-    window.family ? compose(COUPONS[active].id) : $("login").showModal();
+  $("memoryAction").onclick = () => compose(COUPONS[active].id);
   async function photo(file) {
     const bitmap = await createImageBitmap(file),
       canvas = node("canvas");

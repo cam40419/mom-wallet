@@ -6,105 +6,13 @@
     <meta name="theme-color" content="#fcfaf5" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Mom’s Wallet</title>
-    <link rel="stylesheet" href="./styles.css?v=7" />
-    <script src="./coupons.js?v=7" defer></script>
-    <script src="./art.js?v=7" defer></script>
-    <script src="./wallet.js?v=7" defer></script>
-    <link rel="stylesheet" href="./book.css?v=7" />
-    <script defer src="./book.js?v=7"></script>
-    <script type="module" src="./firebase.js?v=7"></script>
+    <link rel="stylesheet" href="./styles.css?v=8" />
+    <link rel="stylesheet" href="./book.css?v=8" />
+    <script type="module" src="./firebase.js?v=8"></script>
   </head>
   <body>
-    <main id="wallet">
-      <header>
-        <div>
-          <h1>Merry Christmas, Mom!</h1>
-          <p>Love, Cameron</p>
-        </div>
-        <button id="share" hidden aria-label="Share wallet link">
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-          >
-            <path d="M12 15V2m-5 5 5-5 5 5M4 13v8h16v-8" />
-          </svg>
-        </button>
-      </header>
-      <div id="fallback">
-        <details>
-          <summary>Taco Tuesday</summary>
-          <p>Kim and I will make and serve you a homemade taco dinner.</p>
-        </details>
-        <details>
-          <summary>Unlimited Hugs</summary>
-          <p>A big hug from me, anytime you want one.</p>
-        </details>
-        <details>
-          <summary>Tech Support</summary>
-          <p>
-            One session with your personal IT department. I’ll tackle your
-            phone, computer or printer.
-          </p>
-        </details>
-        <details>
-          <summary>Car Detail</summary>
-          <p>I’ll give your car a deep clean, inside and out.</p>
-        </details>
-        <details>
-          <summary>3D Printing</summary>
-          <p>
-            Pick something you’d like me to design and 3D print just for you.
-          </p>
-        </details>
-        <details>
-          <summary>Mother–Son Day</summary>
-          <p>A whole day together. You pick what we do and where we go.</p>
-        </details>
-        <details>
-          <summary>Movie Night</summary>
-          <p>You pick the movie. I’ll bring the snacks.</p>
-        </details>
-        <details>
-          <summary>The Wildcard</summary>
-          <p>Pick one favor or activity, within reason. It’s your call!</p>
-        </details>
-      </div>
-
-      <section id="viewer" hidden aria-label="Gifts">
-        <div
-          id="deck"
-          tabindex="0"
-          role="region"
-          aria-label="Swipe or use arrow keys"
-        ></div>
-        <nav>
-          <button id="previous" aria-label="Previous gift">&larr;</button
-          ><span id="position" aria-live="polite"></span
-          ><button id="next" aria-label="Next gift">&rarr;</button>
-        </nav>
-        <button id="memoryAction" hidden>Add a memory</button
-        ><button id="browse">All gifts</button
-        ><button id="scrapbook">Scrapbook</button>
-      </section>
-    </main>
-    <dialog id="gallery" aria-label="All gifts">
-      <button id="close" aria-label="Close">&times;</button>
-      <div id="collection"></div>
-    </dialog>
-    <dialog id="confirmation" aria-labelledby="modal-title">
-      <h2 id="modal-title"></h2>
-      <p id="modal-copy"></p>
-      <button id="confirm"></button><button id="cancel">Cancel</button>
-    </dialog>
-    <div id="toast" role="status"></div>
-    <dialog id="login" class="book" aria-label="Family sign in">
-      <form method="dialog"><button aria-label="Close sign in">×</button></form>
-      <h2>Scrapbook</h2>
+    <main id="login" class="book">
+      <h1>Mom’s Wallet</h1>
       <form id="loginForm">
         <label
           >Email<input type="email" id="email" autocomplete="username" required
@@ -116,61 +24,119 @@
             autocomplete="current-password"
             required
         /></label>
-        <button class="primary">Sign in</button>
+        <button class="primary" id="submitLogin" disabled>Sign in</button>
       </form>
       <p id="loginError" role="status">Connecting…</p>
       <button id="switchUser" hidden>Switch account</button>
-    </dialog>
-    <main id="album" class="book" hidden>
-      <button id="returnWallet">&larr; Wallet</button>
-      <h1 tabindex="-1">Scrapbook</h1>
-      <p id="intro">
-        After we use a gift, we can save our photos, the date and a little note
-        here.
-      </p>
-      <div id="pages"></div>
-      <button id="albumLogin" class="primary">
-        Sign in to see shared memories
-      </button>
-      <div id="paging" hidden>
-        <button id="backPage" aria-label="Previous memory">←</button
-        ><span id="pageNumber"></span
-        ><button id="forwardPage" aria-label="Next memory">→</button>
-      </div>
-      <button id="newMemory" hidden class="primary">Add a memory</button>
-      <details id="account" hidden>
-        <summary>Account &amp; backup</summary>
-        <button id="backup">Download backup</button
-        ><button id="logout">Sign out</button>
-      </details>
-      <p id="albumError" role="status"></p>
+      <noscript>Enable JavaScript to sign in.</noscript>
     </main>
-    <dialog id="editor" class="book" aria-labelledby="editTitle">
-      <form method="dialog"><button aria-label="Close editor">×</button></form>
-      <h2 id="editTitle">Add a memory</h2>
-      <form id="memoryForm">
-        <label>Gift<select id="gift"></select></label>
-        <label>Date<input type="date" id="when" required /></label>
-        <label
-          >Caption<textarea
-            id="caption"
-            rows="2"
-            maxlength="600"
-            placeholder="What do you want to remember?"
-          ></textarea>
-        </label>
-        <div id="previews"></div>
-        <label
-          >Add photos<input id="uploads" type="file" accept="image/*" multiple
-        /></label>
-        <p id="editError" role="status"></p>
-        <button class="primary" id="storeMemory">Save memory</button>
-        <button type="button" id="removeMemory">Delete memory</button>
-      </form>
-    </dialog>
-    <dialog id="lightbox">
-      <form method="dialog"><button aria-label="Close photo">×</button></form>
-      <img alt="Memory" /><a download="memory.jpg">Download photo</a>
-    </dialog>
+    <div id="private" hidden></div>
+    <template id="views"
+      ><main id="wallet">
+        <header>
+          <div>
+            <h1>Merry Christmas, Mom!</h1>
+            <p>Love, Cameron</p>
+          </div>
+          <button id="share" hidden aria-label="Share wallet link">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            >
+              <path d="M12 15V2m-5 5 5-5 5 5M4 13v8h16v-8" />
+            </svg>
+          </button>
+        </header>
+
+        <section id="viewer" hidden aria-label="Gifts">
+          <div
+            id="deck"
+            tabindex="0"
+            role="region"
+            aria-label="Swipe or use arrow keys"
+          ></div>
+          <nav>
+            <button id="previous" aria-label="Previous gift">&larr;</button
+            ><span id="position" aria-live="polite"></span
+            ><button id="next" aria-label="Next gift">&rarr;</button>
+          </nav>
+          <button id="memoryAction" hidden>Add a memory</button
+          ><button id="browse">All gifts</button
+          ><button id="scrapbook">Scrapbook</button
+          ><button id="walletLogout">Sign out</button>
+        </section>
+      </main>
+      <dialog id="gallery" aria-label="All gifts">
+        <button id="close" aria-label="Close">&times;</button>
+        <div id="collection"></div>
+      </dialog>
+      <dialog id="confirmation" aria-labelledby="modal-title">
+        <h2 id="modal-title"></h2>
+        <p id="modal-copy"></p>
+        <button id="confirm"></button><button id="cancel">Cancel</button>
+      </dialog>
+      <div id="toast" role="status"></div>
+
+      <main id="album" class="book" hidden>
+        <button id="returnWallet">&larr; Wallet</button>
+        <h1 tabindex="-1">Scrapbook</h1>
+        <p id="intro">
+          After we use a gift, we can save our photos, the date and a little
+          note here.
+        </p>
+        <div id="pages"></div>
+
+        <div id="paging" hidden>
+          <button id="backPage" aria-label="Previous memory">←</button
+          ><span id="pageNumber"></span
+          ><button id="forwardPage" aria-label="Next memory">→</button>
+        </div>
+        <button id="newMemory" hidden class="primary">Add a memory</button>
+        <details id="account" hidden>
+          <summary>Account &amp; backup</summary>
+          <button id="backup">Download backup</button
+          ><button id="logout">Sign out</button>
+        </details>
+        <p id="albumError" role="status"></p>
+      </main>
+      <dialog id="editor" class="book" aria-labelledby="editTitle">
+        <form method="dialog">
+          <button aria-label="Close editor">×</button>
+        </form>
+        <h2 id="editTitle">Add a memory</h2>
+        <form id="memoryForm">
+          <label>Gift<select id="gift"></select></label>
+          <label>Date<input type="date" id="when" required /></label>
+          <label
+            >Caption<textarea
+              id="caption"
+              rows="2"
+              maxlength="600"
+              placeholder="What do you want to remember?"
+            ></textarea>
+          </label>
+          <div id="previews"></div>
+          <label
+            >Add photos<input
+              id="uploads"
+              type="file"
+              accept="image/*"
+              multiple
+          /></label>
+          <p id="editError" role="status"></p>
+          <button class="primary" id="storeMemory">Save memory</button>
+          <button type="button" id="removeMemory">Delete memory</button>
+        </form>
+      </dialog>
+      <dialog id="lightbox">
+        <form method="dialog"><button aria-label="Close photo">×</button></form>
+        <img alt="Memory" /><a download="memory.jpg">Download photo</a>
+      </dialog>
+    </template>
   </body>
 </html>

@@ -10,7 +10,7 @@ No packages, backend, API keys, or build process required.
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/ in a browser. Double-clicking index.html also works for most features, though serving over HTTP is recommended for development.
+Open http://localhost:8000/ in a browser.
 
 ## Project files
 
@@ -30,11 +30,10 @@ Open http://localhost:8000/ in a browser. Double-clicking index.html also works 
 Modify the objects in coupons.js. Keep the `id` properties stable so an existing recipient's local redemption history remains associated with the right coupons. The `unlimited` property prevents a coupon from being consumed. Edit styles.css to change the appearance.
 
 
-Keep the expandable gift list in index.html in sync with coupons.js. Bump asset versions when changing scripts or styles.
 
 ## Private scrapbook
 
-The gift cards are public. Signed-out redemptions stay in this browser. Open Scrapbook to sign in and optionally merge local gifts. Signed-in redemptions update live. Reopen Scrapbook to refresh memories. Photos are compressed JPEG copies, with up to ten per entry. Keep your originals. Download a JSON backup from Account & backup and store it privately.
+Sign-in and wallet membership are required before the UI loads. The static files and coupon text remain publicly readable on GitHub Pages. Firestore rules control access to shared data. Signed-in redemptions update live. Reopen Scrapbook to refresh memories. Photos are compressed JPEG copies, with up to ten per entry. Keep your originals. Download a JSON backup from Account & backup and store it privately.
 
 ## Firebase setup
 
