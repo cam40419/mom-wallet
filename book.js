@@ -92,7 +92,7 @@
     pages.replaceChildren();
     $("intro").hidden = false;
     $("paging").hidden = $("newMemory").hidden = true;
-    if (!album.open) album.showModal();
+
     if (!window.family) return;
     try {
       await database();
@@ -141,7 +141,46 @@
     editor.showModal();
   }
   $("albumLogin").onclick = () => $("login").showModal();
-  $("scrapbook").onclick = () => openAlbum();
+
+  const walletTitle = document.title;
+  let savedCard = 0;
+  function showAlbum() {
+    if (!album.hidden) return;
+    savedCard = active;
+    if (location.hash !== "#scrapbook")
+      history.pushState({ fromWallet: true }, "", "#scrapbook");
+    $("wallet").hidden = true;
+    album.hidden = false;
+    document.title = "Scrapbook | " + walletTitle;
+    window.scrollTo(0, 0);
+    album.querySelector("h1").focus({ preventScroll: true });
+  }
+  function route() {
+    if (location.hash === "#scrapbook") {
+      showAlbum();
+      openAlbum();
+    } else if (!album.hidden) {
+      album.hidden = true;
+      $("wallet").hidden = false;
+      document.title = walletTitle;
+      go(savedCard, false);
+      $("scrapbook").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+  $("returnWallet").onclick = () => {
+    if (history.state?.fromWallet) history.back();
+    else {
+      history.replaceState(null, "", location.pathname + location.search);
+      route();
+    }
+  };
+  $("scrapbook").onclick = () => {
+    showAlbum();
+    openAlbum();
+  };
+  window.addEventListener("popstate", route);
+  route();
   $("newMemory").onclick = () => compose();
   $("memoryAction").onclick = () =>
     window.family ? compose(COUPONS[active].id) : $("login").showModal();
@@ -202,7 +241,7 @@
     try {
       await database([m]);
       editor.close();
-      if (!album.open) album.showModal();
+      showAlbum();
       render(m.id);
     } catch {
       $("editError").textContent = error;

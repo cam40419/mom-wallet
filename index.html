@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#fcfaf5" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Mom’s Wallet</title>
-    <link rel="stylesheet" href="./styles.css?v=6" />
-    <script src="./coupons.js?v=6" defer></script>
-    <script src="./art.js?v=6" defer></script>
-    <script src="./wallet.js?v=6" defer></script>
-    <link rel="stylesheet" href="./book.css?v=6" />
-    <script defer src="./book.js?v=6"></script>
-    <script type="module" src="./firebase.js?v=6"></script>
+    <link rel="stylesheet" href="./styles.css?v=7" />
+    <script src="./coupons.js?v=7" defer></script>
+    <script src="./art.js?v=7" defer></script>
+    <script src="./wallet.js?v=7" defer></script>
+    <link rel="stylesheet" href="./book.css?v=7" />
+    <script defer src="./book.js?v=7"></script>
+    <script type="module" src="./firebase.js?v=7"></script>
   </head>
   <body>
-    <main>
+    <main id="wallet">
       <header>
         <div>
           <h1>Merry Christmas, Mom!</h1>
@@ -121,11 +121,9 @@
       <p id="loginError" role="status">Connecting…</p>
       <button id="switchUser" hidden>Switch account</button>
     </dialog>
-    <dialog id="album" class="book" aria-label="Scrapbook">
-      <form method="dialog">
-        <button aria-label="Close scrapbook">×</button>
-      </form>
-      <h2>Scrapbook</h2>
+    <main id="album" class="book" hidden>
+      <button id="returnWallet">&larr; Wallet</button>
+      <h1 tabindex="-1">Scrapbook</h1>
       <p id="intro">
         After we use a gift, we can save our photos, the date and a little note
         here.
@@ -146,7 +144,7 @@
         ><button id="logout">Sign out</button>
       </details>
       <p id="albumError" role="status"></p>
-    </dialog>
+    </main>
     <dialog id="editor" class="book" aria-labelledby="editTitle">
       <form method="dialog"><button aria-label="Close editor">×</button></form>
       <h2 id="editTitle">Add a memory</h2>

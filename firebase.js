@@ -142,7 +142,7 @@ onAuthStateChanged(auth, async (user) => {
           setGift: (key, date) => setDoc(doc(gifts, key), { date }),
         };
         refresh();
-        if ($("login").open || (firstSync && $("album").open)) {
+        if ($("login").open || (firstSync && !$("album").hidden)) {
           $("login").close();
           $("scrapbook").click();
         }
