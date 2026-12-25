@@ -1,6 +1,6 @@
 ﻿# The Mom Wallet
 
-A mobile-first Christmas coupon wallet, built with plain HTML, CSS and JavaScript. Eight swipeable gift cards, local redemption tracking, undo, and an unlimited hugs pass.
+A mobile-first Christmas coupon wallet, built with plain HTML, CSS and JavaScript. An illustrated collection of eight swipeable gift cards, local redemption tracking, undo, and an unlimited hugs pass.
 
 ## Quick start
 
@@ -15,7 +15,8 @@ Open http://localhost:8000/ in a browser. Double-clicking index.html also works 
 ## Project files
 
 - `index.html`: document structure, greeting, wallet and confirmation dialog.
-- `styles.css`: layout, responsive design, individual coupon artwork, and print styles.
+- `styles.css`: layout, responsive design, typography, and print styles.
+- `art.js` contains the original SVG illustrations. DM Sans and Caveat are hosted locally with their licenses.
 - `coupons.js`: coupon definitions, titles, descriptions, colors and redemption rules.
 - `wallet.js`: navigation, redemption, undo, local storage and link sharing.
 - `.nojekyll`: lets GitHub Pages serve the static files without Jekyll.
@@ -33,4 +34,5 @@ Modify the objects in coupons.js. Keep the `id` properties stable so an existing
 The gift is static: redemption history is stored in localStorage in the current browser, not on a server. No analytics or account sign-in are required. Redemption cannot be synchronized across browsers, devices, or hosting origins; clearing browser storage resets it. No contact information or secret credentials are included.
 
 The HTML requests that search engines not index the page, but this is not an access-control measure. Anyone with a public hosting URL can view the gift; public Git repositories also make the source publicly accessible.
+
 

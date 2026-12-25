@@ -7,49 +7,57 @@ try {
 } catch {}
 const $ = (id) => document.getElementById(id),
   deck = $("deck"),
-  dots = $("dots"),
+  viewer = $("viewer"),
+  collectionGrid = $("collection"),
   dlg = $("confirmation");
-const format = (n) => String(n).padStart(2, "0");
+
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(used));
   } catch {}
 }
 function draw() {
+  const art = (c) =>
+    `<span class="picture" style="--paper:${c.color};color:${c.ink}">${illustration(c.id)}</span>`;
+  collectionGrid.innerHTML = COUPONS.map(
+    (c) => `<button>${art(c)}<span>${c.name}</span><small></small></button>`,
+  ).join("");
   deck.innerHTML = COUPONS.map(
-    (c, i) => `<article style="--color:${c.color}">
- <div class="top"><span>${format(i + 1)} / ${format(COUPONS.length)}</span><span class="status"></span></div>
- <div class="art" aria-hidden="true">${c.icon}</div>
- <h2>${c.name}</h2><p>${c.desc}</p>
- <div class="stub"><button>${c.unlimited ? "Claim a hug" : "Redeem gift"}</button></div></article>`,
+    (c) =>
+      `<article>${art(c)}<h2>${c.name}</h2><p>${c.desc}</p><button></button></article>`,
   ).join("");
-  dots.innerHTML = COUPONS.map(
-    (c, i) => `<button aria-label="View ${c.name}" data-index="${i}"></button>`,
-  ).join("");
+  COUPONS.forEach((c, i) => {
+    collectionGrid.children[i].onclick = () => {
+      viewer.showModal();
+      go(i, false);
+    };
+    deck.children[i].querySelector("button").onclick = () => redeem(c);
+  });
+  $("close").onclick = () => viewer.close();
+  viewer.onclick = (e) => {
+    if (e.target === viewer) viewer.close();
+  };
   refresh();
 }
 function refresh() {
   $("previous").disabled = active === 0;
   $("next").disabled = active === COUPONS.length - 1;
+  $("position").textContent = active + 1 + " / " + COUPONS.length;
   COUPONS.forEach((c, i) => {
     const card = deck.children[i],
       redeemed = !c.unlimited && !!used[c.id];
     card.inert = i !== active;
-    card.querySelector(".status").textContent = c.unlimited
-      ? "∞ Unlimited"
-      : redeemed
-        ? "✓ Redeemed"
-        : "One use";
-    const button = card.querySelector("button");
-    button.textContent = c.unlimited
+    collectionGrid.children[i].querySelector("small").textContent = redeemed
+      ? "Redeemed"
+      : "";
+    card.querySelector("button").textContent = c.unlimited
       ? "Claim a hug"
       : redeemed
         ? "Undo redemption"
         : "Redeem gift";
-    button.onclick = () => redeem(c);
-    dots.children[i].setAttribute("aria-current", String(i === active));
   });
 }
+
 function go(i, smooth = true) {
   active = Math.max(0, Math.min(COUPONS.length - 1, i));
   const el = deck.children[active];
@@ -88,17 +96,9 @@ deck.addEventListener(
   },
   { passive: true },
 );
-dots.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-index]");
-  if (b) go(+b.dataset.index);
-});
-deck.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-index]");
-  if (el && +el.dataset.index !== active) go(+el.dataset.index);
-});
 $("previous").onclick = () => go(active - 1);
 $("next").onclick = () => go(active + 1);
-deck.addEventListener("keydown", (e) => {
+viewer.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
     e.preventDefault();
     go(active + (e.key === "ArrowLeft" ? -1 : 1));
@@ -119,6 +119,7 @@ function redeem(c) {
     $("confirm").textContent = "Love you!";
     $("confirm").onclick = () => {
       dlg.close();
+      viewer.close();
       toast("Unlimited hugs, always. ♥");
     };
     $("cancel").hidden = true;
@@ -131,6 +132,7 @@ function redeem(c) {
       save();
       refresh();
       dlg.close();
+      viewer.close();
       toast("Coupon restored.");
     };
     $("cancel").hidden = false;
@@ -143,6 +145,7 @@ function redeem(c) {
       save();
       refresh();
       dlg.close();
+      viewer.close();
       toast("Gift redeemed!");
     };
     $("cancel").hidden = false;
@@ -150,6 +153,7 @@ function redeem(c) {
   dlg.showModal();
 }
 $("cancel").onclick = () => dlg.close();
+viewer.close();
 $("share").onclick = async () => {
   const url = location.href.split("#")[0],
     text = "Merry Christmas, Mom! Here’s your digital coupon wallet.";
