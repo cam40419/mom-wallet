@@ -161,7 +161,8 @@ article svg {
 h2 {
   font-size: 34px;
 }
-dialog p {
+dialog p,
+article p {
   font: 17px/1.5 system-ui;
   color: #494844;
   margin: 14px 0 24px;
@@ -234,4 +235,88 @@ article button,
 }
 #fallback p {
   font: 16px/1.5 system-ui;
+}
+
+main {
+  width: min(100%, 510px);
+  padding: clamp(22px, 5vh, 58px) 0 14px;
+}
+header {
+  margin: 0 7% clamp(20px, 4vh, 38px);
+}
+h1 {
+  font-size: clamp(32px, 9vw, 43px);
+}
+header p {
+  font-size: 28px;
+}
+#viewer {
+  text-align: center;
+}
+#deck {
+  padding: 6px 7% 14px;
+  gap: 12px;
+}
+article {
+  border-radius: 18px;
+  padding: 10px 7% 24px;
+  box-shadow: 0 4px 7px #301f0b12;
+  scroll-snap-stop: always;
+}
+article .picture {
+  margin: 0;
+  height: clamp(120px, 25svh, 215px);
+}
+article svg {
+  max-height: clamp(120px, 25svh, 215px);
+}
+article p {
+  color: #282723;
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+article button {
+  background: #222422;
+  border-radius: 9px;
+}
+article[inert] {
+  transform: scaleY(0.94);
+}
+nav {
+  width: 200px;
+  margin: auto;
+  padding: 0;
+}
+#browse {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+}
+#gallery {
+  width: min(92vw, 800px);
+  padding: 0 20px 20px;
+}
+#close {
+  display: block;
+  margin: 0 -10px 0 auto;
+  font-size: 26px;
+}
+#collection {
+  gap: 18px 12px;
+}
+#collection button {
+  font-size: 15px;
+}
+#fallback {
+  padding: 0 7%;
+}
+@media (max-height: 690px) {
+  article .picture,
+  article svg {
+    height: 120px;
+  }
+  header {
+    margin-bottom: 14px;
+  }
 }

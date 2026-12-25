@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#fcfaf5" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Mom’s Wallet</title>
-    <link rel="stylesheet" href="./styles.css?v=3" />
-    <script src="./coupons.js?v=3" defer></script>
-    <script src="./art.js?v=3" defer></script>
-    <script src="./wallet.js?v=3" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=4" />
+    <script src="./coupons.js?v=4" defer></script>
+    <script src="./art.js?v=4" defer></script>
+    <script src="./wallet.js?v=4" defer></script>
   </head>
   <body>
     <main>
@@ -71,21 +71,25 @@
           <p>Pick one favor or activity, within reason. It’s your call!</p>
         </details>
       </div>
-      <div id="collection"></div>
+
+      <section id="viewer" hidden aria-label="Gifts">
+        <div
+          id="deck"
+          tabindex="0"
+          role="region"
+          aria-label="Swipe or use arrow keys"
+        ></div>
+        <nav>
+          <button id="previous" aria-label="Previous gift">&larr;</button
+          ><span id="position" aria-live="polite"></span
+          ><button id="next" aria-label="Next gift">&rarr;</button>
+        </nav>
+        <button id="browse">All gifts</button>
+      </section>
     </main>
-    <dialog id="viewer" aria-label="Gift details">
-      <nav>
-        <button id="close" aria-label="Close gift">×</button
-        ><button id="previous" aria-label="Previous gift">←</button
-        ><span id="position" aria-live="polite"></span
-        ><button id="next" aria-label="Next gift">→</button>
-      </nav>
-      <div
-        id="deck"
-        tabindex="0"
-        role="region"
-        aria-label="Swipe or use arrow keys"
-      ></div>
+    <dialog id="gallery" aria-label="All gifts">
+      <button id="close" aria-label="Close">&times;</button>
+      <div id="collection"></div>
     </dialog>
     <dialog id="confirmation" aria-labelledby="modal-title">
       <h2 id="modal-title"></h2>
@@ -95,3 +99,4 @@
     <div id="toast" role="status"></div>
   </body>
 </html>
+

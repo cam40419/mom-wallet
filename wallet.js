@@ -1,4 +1,4 @@
-// Wallet interactions and browser-local redemption history.
+﻿// Wallet interactions and browser-local redemption history.
 const KEY = "the-mom-wallet-2026-v1";
 let used = {},
   active = 0;
@@ -8,6 +8,7 @@ try {
 const $ = (id) => document.getElementById(id),
   deck = $("deck"),
   viewer = $("viewer"),
+  galleryDialog = $("gallery"),
   collectionGrid = $("collection"),
   dlg = $("confirmation");
 
@@ -24,18 +25,18 @@ function draw() {
   ).join("");
   deck.innerHTML = COUPONS.map(
     (c) =>
-      `<article>${art(c)}<h2>${c.name}</h2><p>${c.desc}</p><button></button></article>`,
+      `<article style="background:${c.color};color:${c.ink}">${art(c)}<h2>${c.name}</h2><p>${c.desc}</p><button></button></article>`,
   ).join("");
   COUPONS.forEach((c, i) => {
     collectionGrid.children[i].onclick = () => {
-      viewer.showModal();
+      galleryDialog.close();
       go(i, false);
     };
     deck.children[i].querySelector("button").onclick = () => redeem(c);
   });
-  $("close").onclick = () => viewer.close();
-  viewer.onclick = (e) => {
-    if (e.target === viewer) viewer.close();
+  $("close").onclick = () => galleryDialog.close();
+  galleryDialog.onclick = (e) => {
+    if (e.target === galleryDialog) galleryDialog.close();
   };
   refresh();
 }
@@ -119,7 +120,6 @@ function redeem(c) {
     $("confirm").textContent = "Love you!";
     $("confirm").onclick = () => {
       dlg.close();
-      viewer.close();
       toast("Unlimited hugs, always. ♥");
     };
     $("cancel").hidden = true;
@@ -132,7 +132,6 @@ function redeem(c) {
       save();
       refresh();
       dlg.close();
-      viewer.close();
       toast("Coupon restored.");
     };
     $("cancel").hidden = false;
@@ -145,7 +144,6 @@ function redeem(c) {
       save();
       refresh();
       dlg.close();
-      viewer.close();
       toast("Gift redeemed!");
     };
     $("cancel").hidden = false;
@@ -153,7 +151,7 @@ function redeem(c) {
   dlg.showModal();
 }
 $("cancel").onclick = () => dlg.close();
-viewer.close();
+
 $("share").onclick = async () => {
   const url = location.href.split("#")[0],
     text = "Merry Christmas, Mom! Here’s your digital coupon wallet.";
@@ -172,8 +170,10 @@ $("share").onclick = async () => {
     prompt("Copy the link to share:", url);
   }
 };
-if (typeof viewer.showModal === "function") {
+if (typeof dlg.showModal === "function") {
   draw();
+  viewer.hidden = false;
+  $("browse").onclick = () => galleryDialog.showModal();
   $("fallback").hidden = true;
   $("share").hidden = false;
 }
