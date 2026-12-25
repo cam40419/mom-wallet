@@ -12,6 +12,36 @@ const $ = (id) => document.getElementById(id),
   collectionGrid = $("collection"),
   dlg = $("confirmation");
 
+function localDay() {
+  const d = new Date();
+  return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+function prettyDate(d) {
+  return new Date(d + "T12:00:00").toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+async function record(c, date, msg) {
+  $("confirm").disabled = true;
+  try {
+    if (window.family) await window.family.setGift(c.id, date);
+    else {
+      if (date) used[c.id] = date;
+      else delete used[c.id];
+      save();
+    }
+    refresh();
+    dlg.close();
+    toast(msg);
+  } catch {
+    $("modal-copy").textContent =
+      "Could not save. Check your connection and try again.";
+  } finally {
+    $("confirm").disabled = false;
+  }
+}
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(used));
@@ -25,7 +55,7 @@ function draw() {
   ).join("");
   deck.innerHTML = COUPONS.map(
     (c) =>
-      `<article style="background:${c.color};color:${c.ink}">${art(c)}<h2>${c.name}</h2><p>${c.desc}</p><button></button></article>`,
+      `<article style="background:${c.color};color:${c.ink}">${art(c)}<span class="stamp"></span><h2>${c.name}</h2><p>${c.desc}</p><button></button></article>`,
   ).join("");
   COUPONS.forEach((c, i) => {
     collectionGrid.children[i].onclick = () => {
@@ -47,6 +77,11 @@ function refresh() {
   COUPONS.forEach((c, i) => {
     const card = deck.children[i],
       redeemed = !c.unlimited && !!used[c.id];
+    card.classList.toggle("done", redeemed);
+    card.querySelector(".stamp").textContent = redeemed
+      ? "Redeemed" + (used[c.id] === true ? "" : " · " + prettyDate(used[c.id]))
+      : "";
+    if (i === active) $("memoryAction").hidden = !used[c.id];
     card.inert = i !== active;
     collectionGrid.children[i].querySelector("small").textContent = redeemed
       ? "Redeemed"
@@ -119,8 +154,7 @@ function redeem(c) {
     $("modal-copy").textContent = "Come collect it anytime.";
     $("confirm").textContent = "Love you!";
     $("confirm").onclick = () => {
-      dlg.close();
-      toast("Unlimited hugs, always. ♥");
+      record(c, localDay(), "Unlimited hugs, always. ♥");
     };
     $("cancel").hidden = true;
   } else if (used[c.id]) {
@@ -128,11 +162,7 @@ function redeem(c) {
     $("modal-copy").textContent = "This will put the gift back in your wallet.";
     $("confirm").textContent = "Undo redemption";
     $("confirm").onclick = () => {
-      delete used[c.id];
-      save();
-      refresh();
-      dlg.close();
-      toast("Coupon restored.");
+      record(c, null, "Coupon restored.");
     };
     $("cancel").hidden = false;
   } else {
@@ -140,11 +170,7 @@ function redeem(c) {
     $("modal-copy").textContent = "Show me this gift or text me to make plans.";
     $("confirm").textContent = "Mark as redeemed";
     $("confirm").onclick = () => {
-      used[c.id] = true;
-      save();
-      refresh();
-      dlg.close();
-      toast("Gift redeemed!");
+      record(c, localDay(), "Gift redeemed!");
     };
     $("cancel").hidden = false;
   }

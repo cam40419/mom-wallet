@@ -29,11 +29,18 @@ Open http://localhost:8000/ in a browser. Double-clicking index.html also works 
 
 Modify the objects in coupons.js. Keep the `id` properties stable so an existing recipient's local redemption history remains associated with the right coupons. The `unlimited` property prevents a coupon from being consumed. Edit styles.css to change the appearance.
 
-## Privacy and storage
 
-The gift is static: redemption history is stored in localStorage in the current browser, not on a server. No analytics or account sign-in are required. Redemption cannot be synchronized across browsers, devices, or hosting origins; clearing browser storage resets it. No contact information or secret credentials are included.
+Keep the expandable gift list in index.html in sync with coupons.js. Bump asset versions when changing scripts or styles.
 
-The HTML requests that search engines not index the page, but this is not an access-control measure. Anyone with a public hosting URL can view the gift; public Git repositories also make the source publicly accessible.
+## Private scrapbook
 
+The gift cards are public. Signed-out redemptions stay in this browser. Open Scrapbook to sign in and optionally merge local gifts. Signed-in redemptions update live. Reopen Scrapbook to refresh memories. Photos are compressed JPEG copies, with up to ten per entry. Keep your originals. Download a JSON backup from Account & backup and store it privately.
 
-Keep the expandable gift list in index.html in sync with coupons.js for browsers without scripts. Bump the asset query versions in index.html when changing the scripts or styles.
+## Firebase setup
+
+1. In Firebase Authentication, enable Email/Password, add the two users and authorize cam40419.github.io.
+2. Create the default Firestore database in production mode. Publish firestore.rules in the Rules tab for this dedicated project. GitHub Pages does not deploy rules.
+3. In Firestore Data, create walletMembers with one document per authorized account. Use each Authentication UID as the document ID and add a boolean member field set to true. Access is determined by document existence. Delete the document to revoke access. Never enable public database access.
+4. Sign in on both devices and verify that a sample memory appears after reopening Scrapbook. Sign out on shared devices.
+
+The Firebase web config is public. Keep passwords, admin credentials and backups out of this repository. Photos live in Firestore documents under walletMemories, without Cloud Storage.
