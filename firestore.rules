@@ -1,22 +1,31 @@
 rules_version = '2';
 service cloud.firestore {
- match /databases/{database}/documents {
- function family() {
- return request.auth != null && exists(/databases/$(database)/documents/walletMembers/$(request.auth.uid));
- }
- match /walletMembers/{uid} {
- allow get: if request.auth != null && request.auth.uid == uid;
- }
- match /walletGifts/{gift} {
- allow read, write: if family();
- }
- match /walletMemories/{memory} {
- allow read, write: if family();
- match /photos/{photo} {
- allow read, delete: if family();
- allow create, update: if family() && request.resource.data.src is string && request.resource.data.src.size() < 850000;
- }
- }
- }
+  match /databases/{database}/documents {
+    function family() {
+      return request.auth != null && exists(/databases/$(database)/documents/walletMembers/$(request.auth.uid));
+    }
+    match /walletMembers/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /walletGifts/{gift} {
+      allow read, write: if family();
+    }
+    match /walletMemories/{memory} {
+      allow read, write: if family();
+      match /photos/{photo} {
+        allow read, delete: if family();
+        allow create, update: if family() && request.resource.data.src is string && request.resource.data.src.size() < 850000;
+      }
+    }
+    match /dadWalletGifts/{gift} {
+      allow read, write: if family();
+    }
+    match /dadWalletMemories/{memory} {
+      allow read, write: if family();
+      match /photos/{photo} {
+        allow read, delete: if family();
+        allow create, update: if family() && request.resource.data.src is string && request.resource.data.src.size() < 850000;
+      }
+    }
+  }
 }
-
