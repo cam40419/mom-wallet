@@ -184,3 +184,20 @@ form[method="dialog"] {
 #lightbox a {
   color: white;
 }
+#album [hidden] {
+  display: none;
+}
+#album #intro {
+  margin: 0 auto 18px;
+  max-width: 32ch;
+  text-wrap: balance;
+}
+#pages:empty {
+  min-height: clamp(170px, 34svh, 320px);
+  border: 1px solid #ded7c7;
+  border-radius: 8px;
+  background: radial-gradient(#dcd4c2 1px, transparent 1.2px) center / 18px 18px
+    #fffef9;
+  box-shadow: inset 0 2px 6px #65450009;
+  margin-bottom: 18px;
+}

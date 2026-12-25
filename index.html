@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#fcfaf5" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Mom’s Wallet</title>
-    <link rel="stylesheet" href="./styles.css?v=5" />
-    <script src="./coupons.js?v=5" defer></script>
-    <script src="./art.js?v=5" defer></script>
-    <script src="./wallet.js?v=5" defer></script>
-    <link rel="stylesheet" href="./book.css?v=5" />
-    <script defer src="./book.js?v=5"></script>
-    <script type="module" src="./firebase.js?v=5"></script>
+    <link rel="stylesheet" href="./styles.css?v=6" />
+    <script src="./coupons.js?v=6" defer></script>
+    <script src="./art.js?v=6" defer></script>
+    <script src="./wallet.js?v=6" defer></script>
+    <link rel="stylesheet" href="./book.css?v=6" />
+    <script defer src="./book.js?v=6"></script>
+    <script type="module" src="./firebase.js?v=6"></script>
   </head>
   <body>
     <main>
@@ -126,14 +126,21 @@
         <button aria-label="Close scrapbook">×</button>
       </form>
       <h2>Scrapbook</h2>
+      <p id="intro">
+        After we use a gift, we can save our photos, the date and a little note
+        here.
+      </p>
       <div id="pages"></div>
-      <div id="paging">
+      <button id="albumLogin" class="primary">
+        Sign in to see shared memories
+      </button>
+      <div id="paging" hidden>
         <button id="backPage" aria-label="Previous memory">←</button
         ><span id="pageNumber"></span
         ><button id="forwardPage" aria-label="Next memory">→</button>
       </div>
-      <button id="newMemory" class="primary">Add a memory</button>
-      <details>
+      <button id="newMemory" hidden class="primary">Add a memory</button>
+      <details id="account" hidden>
         <summary>Account &amp; backup</summary>
         <button id="backup">Download backup</button
         ><button id="logout">Sign out</button>

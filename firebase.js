@@ -135,13 +135,14 @@ onAuthStateChanged(auth, async (user) => {
             .filter((d) => d.data().date)
             .map((d) => [d.id, d.data().date]),
         );
+        const firstSync = !window.family;
         window.family = {
           readEntries,
           commit,
           setGift: (key, date) => setDoc(doc(gifts, key), { date }),
         };
         refresh();
-        if ($("login").open) {
+        if ($("login").open || (firstSync && $("album").open)) {
           $("login").close();
           $("scrapbook").click();
         }

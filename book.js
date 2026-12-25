@@ -42,18 +42,12 @@
   $("backPage").onclick = () => (pages.scrollLeft -= pages.clientWidth);
   $("forwardPage").onclick = () => (pages.scrollLeft += pages.clientWidth);
   function render(id) {
+    $("albumLogin").hidden = true;
+    $("account").hidden = false;
     pages.replaceChildren();
     $("paging").hidden = entries.length < 2;
     $("newMemory").hidden = !eligible().length;
-    if (!entries.length)
-      pages.append(
-        node(
-          "p",
-          eligible().length
-            ? "Your first memory starts here."
-            : "Redeem a gift to add your first memory.",
-        ),
-      );
+    $("intro").hidden = entries.length > 0;
     for (const m of entries) {
       const c = COUPONS.find((c) => c.id === m.gift),
         s = node("section"),
@@ -92,12 +86,14 @@
     paging();
   }
   async function openAlbum(id) {
-    if (!window.family) {
-      $("login").showModal();
-      return;
-    }
     $("albumError").textContent = "";
+    $("albumLogin").hidden = !!window.family;
+    $("account").hidden = !window.family;
+    pages.replaceChildren();
+    $("intro").hidden = false;
+    $("paging").hidden = $("newMemory").hidden = true;
     if (!album.open) album.showModal();
+    if (!window.family) return;
     try {
       await database();
       render(id);
@@ -144,10 +140,11 @@
     $("caption").value = m?.caption || "";
     editor.showModal();
   }
+  $("albumLogin").onclick = () => $("login").showModal();
   $("scrapbook").onclick = () => openAlbum();
   $("newMemory").onclick = () => compose();
   $("memoryAction").onclick = () =>
-    window.family ? compose(COUPONS[active].id) : openAlbum();
+    window.family ? compose(COUPONS[active].id) : $("login").showModal();
   async function photo(file) {
     const bitmap = await createImageBitmap(file),
       canvas = node("canvas");
