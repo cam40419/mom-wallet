@@ -1,4 +1,4 @@
-﻿// Wallet interactions and browser-local redemption history.
+// Wallet interactions and browser-local redemption history.
 const KEY = "the-mom-wallet-2026-v1";
 let used = {},
   active = 0;
@@ -172,4 +172,8 @@ $("share").onclick = async () => {
     prompt("Copy the link to share:", url);
   }
 };
-draw();
+if (typeof viewer.showModal === "function") {
+  draw();
+  $("fallback").hidden = true;
+  $("share").hidden = false;
+}

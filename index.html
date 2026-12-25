@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#fcfaf5" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Mom’s Wallet</title>
-    <link rel="stylesheet" href="./styles.css" />
-    <script src="./coupons.js" defer></script>
-    <script src="./art.js" defer></script>
-    <script src="./wallet.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=3" />
+    <script src="./coupons.js?v=3" defer></script>
+    <script src="./art.js?v=3" defer></script>
+    <script src="./wallet.js?v=3" defer></script>
   </head>
   <body>
     <main>
@@ -18,7 +18,7 @@
           <h1>Merry Christmas, Mom!</h1>
           <p>Love, Cameron</p>
         </div>
-        <button id="share" aria-label="Share wallet link">
+        <button id="share" hidden aria-label="Share wallet link">
           <svg
             width="22"
             height="22"
@@ -32,6 +32,45 @@
           </svg>
         </button>
       </header>
+      <div id="fallback">
+        <details>
+          <summary>Taco Tuesday</summary>
+          <p>Kim and I will make and serve you a homemade taco dinner.</p>
+        </details>
+        <details>
+          <summary>Unlimited Hugs</summary>
+          <p>A big hug from me, anytime you want one.</p>
+        </details>
+        <details>
+          <summary>Tech Support</summary>
+          <p>
+            One session with your personal IT department. I’ll tackle your
+            phone, computer or printer.
+          </p>
+        </details>
+        <details>
+          <summary>Car Detail</summary>
+          <p>I’ll give your car a deep clean, inside and out.</p>
+        </details>
+        <details>
+          <summary>3D Printing</summary>
+          <p>
+            Pick something you’d like me to design and 3D print just for you.
+          </p>
+        </details>
+        <details>
+          <summary>Mother–Son Day</summary>
+          <p>A whole day together. You pick what we do and where we go.</p>
+        </details>
+        <details>
+          <summary>Movie Night</summary>
+          <p>You pick the movie. I’ll bring the snacks.</p>
+        </details>
+        <details>
+          <summary>The Wildcard</summary>
+          <p>Pick one favor or activity, within reason. It’s your call!</p>
+        </details>
+      </div>
       <div id="collection"></div>
     </main>
     <dialog id="viewer" aria-label="Gift details">

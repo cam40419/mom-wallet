@@ -223,3 +223,15 @@ article button,
     print-color-adjust: exact;
   }
 }
+
+#fallback details {
+  border-top: 1px solid #ddd8cd;
+  padding: 16px 0;
+}
+#fallback summary {
+  cursor: pointer;
+  font-size: 19px;
+}
+#fallback p {
+  font: 16px/1.5 system-ui;
+}

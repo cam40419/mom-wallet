@@ -36,3 +36,4 @@ The gift is static: redemption history is stored in localStorage in the current 
 The HTML requests that search engines not index the page, but this is not an access-control measure. Anyone with a public hosting URL can view the gift; public Git repositories also make the source publicly accessible.
 
 
+Keep the expandable gift list in index.html in sync with coupons.js for browsers without scripts. Bump the asset query versions in index.html when changing the scripts or styles.
